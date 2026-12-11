@@ -739,6 +739,8 @@ def main() -> None:
     # e o próprio /qualidade/, que é por onde o alissonprata.io busca as páginas
     redirecionar = [
         {"source": "/en", "destination": SITE + "/en/qualidade/", "permanent": True},
+        {"source": "/qualidade", "destination": SITE + "/qualidade/", "permanent": True},
+        {"source": "/en/qualidade", "destination": SITE + "/en/qualidade/", "permanent": True},
         {"source": "/en/:p((?!qualidade(?:/|$))(?!.*\\.json$).*)", "destination": SITE + "/en/qualidade/:p", "permanent": True},
         {"source": "/:p((?!qualidade(?:/|$))(?!en(?:/|$))(?!.*\\.json$).*)", "destination": SITE + "/qualidade/:p", "permanent": True}]
     reescrever = [{"source": "/qualidade/:p(.*)", "destination": "/:p"}, {"source": "/en/qualidade/:p(.*)", "destination": "/en/:p"}]

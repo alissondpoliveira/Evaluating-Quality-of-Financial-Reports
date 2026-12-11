@@ -41,6 +41,16 @@
       "permanent": true
     },
     {
+      "source": "/qualidade",
+      "destination": "https://www.alissonprata.io/qualidade/",
+      "permanent": true
+    },
+    {
+      "source": "/en/qualidade",
+      "destination": "https://www.alissonprata.io/en/qualidade/",
+      "permanent": true
+    },
+    {
       "source": "/en/:p((?!qualidade(?:/|$))(?!.*\\.json$).*)",
       "destination": "https://www.alissonprata.io/en/qualidade/:p",
       "permanent": true
