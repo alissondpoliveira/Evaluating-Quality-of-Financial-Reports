@@ -480,7 +480,7 @@ def finalizar(pagina_pt: str, en: bool, mem: Memoria | None = None, link=None, v
     if not en:
         return saida
     saida = traduzir_html(saida, mem, link=link, url_en=link)
-    saida = saida.replace('<html lang="pt-BR">', '<html lang="en">', 1).replace("'pt-BR'", "'en-US'")
+    saida = saida.replace('<html lang="pt-BR"', '<html lang="en"', 1).replace("'pt-BR'", "'en-US'")
     if link:
         saida = re.sub(r'(<link rel="canonical" href=")([^"]+)', lambda x: x.group(1) + link(x.group(2)), saida)
         saida = re.sub(r'(<meta property="og:url" content=")([^"]+)', lambda x: x.group(1) + link(x.group(2)), saida)

@@ -32,38 +32,39 @@
   ],
   "redirects": [
     {
-      "source": "/",
-      "has": [
-        {
-          "type": "cookie",
-          "key": "lang",
-          "value": "en"
-        }
-      ],
-      "destination": "/en/",
-      "permanent": false
+      "source": "/en",
+      "destination": "https://www.alissonprata.io/en/qualidade/",
+      "permanent": true
     },
     {
-      "source": "/",
-      "missing": [
-        {
-          "type": "cookie",
-          "key": "lang"
-        },
-        {
-          "type": "header",
-          "key": "accept-language",
-          "value": ".*pt.*"
-        }
-      ],
-      "has": [
-        {
-          "type": "header",
-          "key": "accept-language"
-        }
-      ],
-      "destination": "/en/",
-      "permanent": false
+      "source": "/qualidade",
+      "destination": "https://www.alissonprata.io/qualidade/",
+      "permanent": true
+    },
+    {
+      "source": "/en/qualidade",
+      "destination": "https://www.alissonprata.io/en/qualidade/",
+      "permanent": true
+    },
+    {
+      "source": "/en/:p((?!qualidade(?:/|$))(?!.*\\.json$).*)",
+      "destination": "https://www.alissonprata.io/en/qualidade/:p",
+      "permanent": true
+    },
+    {
+      "source": "/:p((?!qualidade(?:/|$))(?!en(?:/|$))(?!.*\\.json$).*)",
+      "destination": "https://www.alissonprata.io/qualidade/:p",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/qualidade/:p(.*)",
+      "destination": "/:p"
+    },
+    {
+      "source": "/en/qualidade/:p(.*)",
+      "destination": "/en/:p"
     }
   ]
 }

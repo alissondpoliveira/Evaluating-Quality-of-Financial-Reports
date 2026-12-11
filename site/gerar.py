@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """
-site/gerar.py — site estático "Qualidade dos Lucros" (beneish.alissonprata.io)
+site/gerar.py — site estático "Qualidade dos Lucros" (www.alissonprata.io/qualidade)
 =============================================================================
 Duas seções: empresas não financeiras (M-Score de Beneish, em /) e bancos (sinais CAMELS, em /bancos/).
 Gera site/public/index.html e site/public/vercel.json. Os números vêm de
 site/public/dados.json, produzido por build_static_site.py; a página só lê e mostra.
 Mesma identidade visual do alissonprata.io (Inter + Newsreader, tokens claro/escuro).
+11/12/2026 (pedido do Alisson): o site passa a morar em www.alissonprata.io/qualidade. As páginas continuam sendo
+geradas e publicadas aqui; o alissonprata.io serve /qualidade/ e /en/qualidade/ buscando deste projeto na Vercel
+(rewrite). Por isso links e dados levam o prefixo /qualidade, que este projeto atende com um rewrite para a raiz, e o
+endereço antigo (beneish.alissonprata.io) redireciona para o novo, menos os .json, que outros projetos leem daqui.
+Cabeçalho, rodapé e paleta são cópias dos do alissonprata.io (site/gerar.py do grafo-credito): mudou lá, muda aqui.
 """
 
 from pathlib import Path
@@ -21,42 +26,52 @@ CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.clou
        "frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests")
 
 CSS = """
-:root{color-scheme:light;--bg:#f7f6f3;--surface:#fcfcfb;--surface-2:#f0efec;--ink:#0b0b0b;--ink-2:#52514e;--ink-3:#6b6a65;--line:#e2e0da;--line-2:#d3d1ca;--accent:#1c5cab;
- --neg-2:#1c5cab;--neg-1:#86b6ef;--neu:#d9d7d1;--pos-1:#f0a3a2;--pos-2:#c7302f;--aviso:#b26a00}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--bg:#121211;--surface:#1a1a19;--surface-2:#232321;--ink:#fff;--ink-2:#c3c2b7;--ink-3:#9b9a94;--line:#2c2c2a;--line-2:#3a3a37;--accent:#6da7ec;
- --neg-2:#3987e5;--neg-1:#1c4f8f;--neu:#4a4a46;--pos-1:#8f3534;--pos-2:#e66767;--aviso:#e0a040}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#121211;--surface:#1a1a19;--surface-2:#232321;--ink:#fff;--ink-2:#c3c2b7;--ink-3:#9b9a94;--line:#2c2c2a;--line-2:#3a3a37;--accent:#6da7ec;
- --neg-2:#3987e5;--neg-1:#1c4f8f;--neu:#4a4a46;--pos-1:#8f3534;--pos-2:#e66767;--aviso:#e0a040}
+:root{color-scheme:light;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--bg:#f7f4ee;--surface:#fffdf9;--surface-2:#efe9de;--ink:#1d1b17;--ink-2:#57524a;--ink-3:#6f695e;--line:#e4ddcf;--line-2:#d3c9b6;--accent:#1f5592;--ouro:#8a6a2f;
+ --neg-2:#1c5cab;--neg-1:#86b6ef;--neu:#dcd5c8;--pos-1:#f0a3a2;--pos-2:#c7302f;--aviso:#b26a00;--sombra:0 1px 2px rgba(16,16,15,.04),0 4px 16px rgba(16,16,15,.05)}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--bg:#0d1b2a;--surface:#122436;--surface-2:#18304a;--ink:#e6edf3;--ink-2:#a9bccf;--ink-3:#8499ae;--line:#1f3247;--line-2:#2b4562;--accent:#6aaee8;--ouro:#d4af37;
+ --neg-2:#3987e5;--neg-1:#1c4f8f;--neu:#2e4560;--pos-1:#8f3534;--pos-2:#e66767;--aviso:#e0a040;--sombra:0 1px 2px rgba(0,0,0,.3)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1b2a;--surface:#122436;--surface-2:#18304a;--ink:#e6edf3;--ink-2:#a9bccf;--ink-3:#8499ae;--line:#1f3247;--line-2:#2b4562;--accent:#6aaee8;--ouro:#d4af37;
+ --neg-2:#3987e5;--neg-1:#1c4f8f;--neu:#2e4560;--pos-1:#8f3534;--pos-2:#e66767;--aviso:#e0a040;--sombra:0 1px 2px rgba(0,0,0,.3)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,.serif{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.01em}
 h1{font-size:2.5rem;line-height:1.1;margin:.25rem 0 .7rem}h2{font-size:1.5rem;margin:0 0 .4rem}h3{font-size:.9375rem;margin:1.2rem 0 .4rem}
 p{margin:.4rem 0 .9rem}a{color:var(--accent)}
-.kicker{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.kicker{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro)}
 .muted{color:var(--ink-2)}.fraco{color:var(--ink-3)}.pequeno{font-size:.8125rem}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.barra{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.barra-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:18px}
-.marca{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);line-height:1.15}
-.marca b{font-family:Newsreader,Georgia,serif;font-size:1.25rem}.marca span{font-size:.75rem;color:var(--ink-3)}
-.nav{display:flex;gap:16px;margin-left:auto;align-items:center;font-size:.875rem}
-.nav a{color:var(--ink-2);text-decoration:none}.nav a:hover{color:var(--ink)}
+.site-topo{background:var(--bg);border-bottom:1px solid var(--line)}
+.site-in{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:22px}
+.site-marca{font-family:Newsreader,Georgia,serif;font-size:1.3rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none;flex:none}
+.site-topo nav.site-menu{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:2px;padding:0;margin:0;border:0;font-size:.875rem;overflow-x:auto;scrollbar-width:none}
+.site-topo .site-menu a{margin:0;padding:6px 10px;color:var(--ink-2);font-weight:500;text-decoration:none;white-space:nowrap}
+.site-topo .site-menu a:hover{color:var(--ink)}.site-topo .site-menu a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ouro)}
+.site-acoes{margin-left:auto;display:flex;gap:8px;align-items:center;flex:none}.site-acoes .idioma{position:static}
+.site-tema{width:32px;height:32px;display:inline-grid;place-items:center;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);padding:0;font-size:.9rem;cursor:pointer}
+footer.site-rodape{margin-top:72px;padding:0;border-top:1px solid var(--line);font-size:.8125rem;color:var(--ink-3)}
+.site-rodape .site-in{display:grid;grid-template-columns:auto 1fr;gap:6px 32px;padding:24px 16px 40px;align-items:start}
+.site-rodape .site-marca{font-size:1.1rem}.site-rodape p{margin:0}.site-rodape .links{justify-self:end}.site-rodape .links a{margin:0 0 0 1.25rem}
+.site-rodape .aviso{grid-column:1/-1;max-width:720px}
+@media (max-width:700px){.site-in{flex-wrap:wrap;gap:4px 12px;padding:10px 12px}.site-topo nav.site-menu{order:3;flex:1 1 100%;margin:0 -10px}.site-rodape .site-in{grid-template-columns:1fr}.site-rodape .links{justify-self:start}.site-rodape .links a{margin:0 1.1rem 0 0}}
+.linha-abas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:22px 0 0}
+.linha-abas .data-topo{margin:0}
 .icone{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);padding:0;color:var(--ink-2);cursor:pointer;font:inherit}
-main{max-width:1180px;margin:0 auto;padding:26px 16px 64px}
-.educ{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line-2);border-left:3px solid var(--aviso);border-radius:8px;padding:10px 14px;font-size:.875rem;color:var(--ink-2);margin:4px 0 22px}
+main{max-width:1180px;margin:0 auto;padding:40px 16px 80px}
+.educ{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:.88rem;color:var(--ink-2);margin:14px 0 0;max-width:980px}.educ b{color:var(--ink)}
 .dek{color:var(--ink-2);font-size:1.05rem;max-width:760px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:20px 0}
-.tile{padding:14px 16px;box-shadow:inset -1px -1px 0 var(--line)}.tile span{display:block;font-size:.8125rem;color:var(--ink-2)}
-.tile b{display:block;font-size:1.55rem;font-weight:600;font-variant-numeric:tabular-nums}.tile small{color:var(--ink-3);font-size:.75rem}
-.painel{background:var(--surface);border:1px solid var(--line);border-radius:10px}
-section{margin-top:34px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:28px 0 0}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sombra)}.tile span{display:block;font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.tile b{display:block;font-size:1.55rem;font-family:var(--mono);font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px}.tile small{display:block;color:var(--ink-3);font-size:.75rem;line-height:1.45;margin-top:4px}
+.painel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sombra);overflow:hidden}
+section{margin-top:48px}
 #hist{width:100%;display:block}
 .filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
 .filtros input[type=search]{flex:1;min-width:200px;max-width:340px}.espaco{flex:1}
-select,input,button{font:inherit;font-size:.875rem;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:6px;padding:.35rem .55rem}
+select,input,button{font:inherit;font-size:.875rem;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:.4rem .65rem;min-height:36px}
 button{cursor:pointer;background:var(--surface-2)}
 .chk{display:inline-flex;gap:6px;align-items:center;font-size:.8125rem;color:var(--ink-2);cursor:pointer}
 .tabela{overflow:auto;max-height:calc(100vh - 200px)}
+td{font-family:var(--mono);font-size:.78rem}td.t{font-family:inherit;font-size:.8125rem}
 table{border-collapse:collapse;width:100%;font-size:.8125rem;font-variant-numeric:tabular-nums}
 th,td{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 td.t,th.t{text-align:left}
@@ -93,38 +108,34 @@ body.aberta .fundo{opacity:1;pointer-events:auto}
 .formula{display:block;font-family:ui-monospace,Consolas,monospace;font-size:.75rem;background:var(--surface-2);border-radius:6px;padding:6px 8px;margin:.4rem 0}
 .glossario{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:4px 28px;margin:0}
 .glossario div{padding:.6rem 0;border-bottom:1px solid var(--line)}.glossario dt{font-weight:600;font-size:.875rem}.glossario dd{margin:.15rem 0 0;font-size:.8125rem;color:var(--ink-2)}
-.abas{display:inline-flex;gap:2px;padding:3px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;margin:0 0 14px;font-size:.875rem}
-.abas a{padding:.3rem .8rem;border-radius:7px;color:var(--ink-2);text-decoration:none}.abas a:hover{color:var(--ink)}
-.abas a[aria-current]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-@media (max-width:760px){h1{font-size:2rem}.barra-in{flex-wrap:wrap}.nav{margin-left:0;width:100%}.gaveta{width:100vw}.nome{max-width:170px}}
+.abas{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0;font-size:.82rem}
+.abas a{padding:5px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink-2);font-weight:500;text-decoration:none;margin:0}.abas a:hover{border-color:var(--accent);color:var(--accent)}
+.abas a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+@media (max-width:760px){h1{font-size:2rem}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:12px 14px}.gaveta{width:100vw}.nome{max-width:170px}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 """
 
 HTML = """<!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-estilo="terminal">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qualidade Contábil · M-Score, accrual ratio e Z-Score</title>
 <meta name="description" content="Projeto educacional: M-Score de Beneish (risco de manipulação de resultados), accrual ratio (quanto do lucro virou caixa) e Z-Score de Altman (risco de insolvência) das companhias abertas não financeiras, com os últimos 12 meses de demonstrações entregues à CVM.">
 __ALT__
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>__CSS__</style>
-<script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tema')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 </head>
 <body>
-<header class="barra"><div class="barra-in">
-<a class="marca" href="/"><b>Qualidade dos Lucros</b><span id="topoData">carregando…</span></a>
-<nav class="nav" aria-label="Seções"><a href="#empresas">Empresas</a><a href="/bancos/">Bancos</a><a href="#metodo">Método</a><a href="https://www.alissonprata.io/">Alisson Prata</a><!--idioma-->
-<button id="tema" class="icone" aria-label="Alternar tema claro ou escuro">◐</button></nav>
-</div></header>
+<header class="site-topo"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a><nav class="site-menu" aria-label="Seções"><a href="/artigos">Artigos</a><a href="/grafo-credito">Grafo de Crédito</a><a href="/qualidade/" aria-current="page">Qualidade dos Lucros</a><a href="/calculadora">Calculadora</a><a href="/regimes">Regimes</a><a href="https://mercado.alissonprata.io/">Mercado</a></nav><div class="site-acoes"><button id="tema" class="site-tema" type="button" aria-label="Alternar tema claro ou escuro" title="Tema claro ou escuro">◐</button><script>document.getElementById('tema').addEventListener('click',()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('tema',r.dataset.theme)}catch(e){}})</script><!--idioma--></div></div></header>
 <main>
-<nav class="abas" aria-label="Universo"><a href="/" aria-current="page">Empresas · Qualidade Contábil</a><a href="/bancos/">Bancos · CAMELS</a></nav>
 <div class="kicker">Qualidade contábil · companhias abertas não financeiras</div>
 <h1>M-Score, accrual ratio e Z-Score</h1>
 <p class="dek">Três leituras das mesmas demonstrações financeiras. O <b>M-Score de Beneish</b> (1999) estima a probabilidade de manipulação de resultados a partir de oito índices contábeis. O <b>accrual ratio</b> mede quanto do lucro virou caixa nas operações: quanto mais alto, mais o lucro depende de lançamentos ainda não recebidos, como vendas a prazo e estoques. O <b>Z-Score de Altman</b>, na versão para mercados emergentes, mede o risco de insolvência a partir de capital de giro, lucros retidos, rentabilidade operacional e alavancagem. Tudo com os últimos 12 meses de demonstrações que as companhias entregam à CVM (ITR trimestral somada à DFP anual). <span id="dekAnos"></span></p>
-<div class="educ" role="note"><span aria-hidden="true">⚠</span><span>Projeto educacional e pessoal, sem fim comercial. O modelo é uma triagem estatística, não uma acusação: M-Score acima do limiar não significa fraude, e o cálculo pode conter erros de dado ou de mapeamento de contas. Nada aqui é recomendação de investimento.</span></div>
+<div class="educ" role="note"><b>Projeto educacional e pessoal, sem fim comercial.</b> O modelo é uma triagem estatística, não uma acusação: M-Score acima do limiar não significa fraude, e o cálculo pode conter erros de dado ou de mapeamento de contas. Nada aqui é recomendação de investimento.</div>
 
+<div class="linha-abas"><nav class="abas" aria-label="Universo"><a href="/qualidade/" aria-current="page">Empresas · Qualidade Contábil</a><a href="/qualidade/bancos/">Bancos · CAMELS</a></nav><p class="pequeno fraco data-topo"><span id="topoData">carregando…</span> · <a href="#metodo">Método e limites</a></p></div>
 <div class="tiles" id="tiles"></div>
 
 <section id="distribuicao">
@@ -178,6 +189,7 @@ __ALT__
 
 <footer><p id="rodape"></p>Fonte: CVM, Portal de Dados Abertos (cadastro de companhias abertas, ITR e DFP). Projeto educacional de <a href="https://www.alissonprata.io/">Alisson Prata</a>; código em <a href="https://github.com/alissondpoliveira/Evaluating-Quality-of-Financial-Reports">GitHub</a>. Não constitui recomendação de investimento.</footer>
 </main>
+<footer class="site-rodape"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a><p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a><a href="https://github.com/alissondpoliveira">GitHub</a><a href="https://alissonoliveiracfp.substack.com/">Assinar no Substack</a><a href="https://www.linkedin.com/newsletters/financial-syntax-7449592226130874368/">Assinar no LinkedIn</a></p><p class="aviso">Conteúdo de estudo e opinião pessoal, sem vínculo institucional. Nada aqui é recomendação de investimento.</p></div></footer>
 <div id="fundo" class="fundo"></div>
 <aside id="gaveta" class="gaveta" role="dialog" aria-labelledby="gTitulo" hidden>
 <div class="gav-topo"><div id="gCab" style="flex:1;min-width:0"></div><button id="gFechar" class="icone" aria-label="Fechar a ficha">✕</button></div>
@@ -266,10 +278,8 @@ function montarGlossario(){ document.getElementById('glossario').innerHTML = Obj
   if (location.hash==='#metodo') carregarKatex();
   document.querySelector('a[href="#metodo"]').addEventListener('click', () => carregarKatex());
 })();
-document.getElementById('tema').onclick = () => { const r = document.documentElement, escuro = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  r.dataset.theme = escuro ? 'light' : 'dark'; try { localStorage.setItem('tema', r.dataset.theme); } catch(e) {} };
 
-Promise.all([fetch('/dados.json', {cache:'no-cache'}).then(r => r.json()), fetch('/eventos.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, ev]) => iniciar(d, ev)).catch(() => { document.getElementById('topoData').textContent = 'falha ao carregar os dados; recarregue a página'; });
+Promise.all([fetch('/qualidade/dados.json', {cache:'no-cache'}).then(r => r.json()), fetch('/qualidade/eventos.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, ev]) => iniciar(d, ev)).catch(() => { document.getElementById('topoData').textContent = 'falha ao carregar os dados; recarregue a página'; });
 
 function iniciar(D, EV){
   const EVE = (EV && EV.empresas) || {}, NOME_EV = {reapresentacao:'Reapresentação de demonstrações', auditoria:'Auditoria', saida_executivo:'Saída de executivo', investigacao:'Investigação ou sanção', reestruturacao_divida:'Reestruturação de dívida', politica_contabil:'Política contábil ou baixa'};
@@ -453,30 +463,26 @@ function iniciar(D, EV){
 
 
 HTML_BANCOS = """<!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-estilo="terminal">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bancos · Qualidade dos Lucros</title>
 <meta name="description" content="Projeto educacional: triagem da qualidade dos lucros das instituições financeiras com os dados do IF.data do Banco Central.">
 __ALT__
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>__CSS__</style>
-<script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tema')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 </head>
 <body>
-<header class="barra"><div class="barra-in">
-<a class="marca" href="/"><b>Qualidade dos Lucros</b><span id="topoData">carregando…</span></a>
-<nav class="nav" aria-label="Seções"><a href="/#empresas">Empresas</a><a href="#instituicoes" aria-current="page"><b>Bancos</b></a><a href="#metodo">Método</a><a href="https://www.alissonprata.io/">Alisson Prata</a><!--idioma-->
-<button id="tema" class="icone" aria-label="Alternar tema claro ou escuro">◐</button></nav>
-</div></header>
+<header class="site-topo"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a><nav class="site-menu" aria-label="Seções"><a href="/artigos">Artigos</a><a href="/grafo-credito">Grafo de Crédito</a><a href="/qualidade/" aria-current="page">Qualidade dos Lucros</a><a href="/calculadora">Calculadora</a><a href="/regimes">Regimes</a><a href="https://mercado.alissonprata.io/">Mercado</a></nav><div class="site-acoes"><button id="tema" class="site-tema" type="button" aria-label="Alternar tema claro ou escuro" title="Tema claro ou escuro">◐</button><script>document.getElementById('tema').addEventListener('click',()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('tema',r.dataset.theme)}catch(e){}})</script><!--idioma--></div></div></header>
 <main>
-<nav class="abas" aria-label="Universo"><a href="/">Empresas · Qualidade Contábil</a><a href="/bancos/" aria-current="page">Bancos · CAMELS</a></nav>
 <div class="kicker">Qualidade dos lucros · instituições financeiras</div>
 <h1>Bancos e instituições financeiras: sinais CAMELS</h1>
 <p class="dek">O M-Score de Beneish não serve para bancos: não há estoque nem margem bruta, e o lançamento que mais mexe no lucro de um banco é a provisão para perdas de crédito. Esta aba faz a triagem equivalente para todas as instituições do IF.data do Banco Central, com oito sinais que comparam o período com o mesmo período do ano anterior. <span id="dekAnos"></span></p>
-<div class="educ" role="note"><span aria-hidden="true">⚠</span><span>Projeto educacional e pessoal, sem fim comercial. É uma triagem: um sinal aceso aponta onde olhar, não indica fraude nem risco de quebra. Os dados são os que as instituições informam ao Banco Central e podem conter erros. Nada aqui é recomendação de investimento.</span></div>
+<div class="educ" role="note"><b>Projeto educacional e pessoal, sem fim comercial.</b> É uma triagem: um sinal aceso aponta onde olhar, não indica fraude nem risco de quebra. Os dados são os que as instituições informam ao Banco Central e podem conter erros. Nada aqui é recomendação de investimento.</div>
 
+<div class="linha-abas"><nav class="abas" aria-label="Universo"><a href="/qualidade/">Empresas · Qualidade Contábil</a><a href="/qualidade/bancos/" aria-current="page">Bancos · CAMELS</a></nav><p class="pequeno fraco data-topo"><span id="topoData">carregando…</span> · <a href="#metodo">Método e limites</a></p></div>
 <div class="tiles" id="tiles"></div>
 
 <section id="instituicoes">
@@ -523,6 +529,7 @@ __ALT__
 
 <footer><p id="rodape"></p>Fonte: Banco Central do Brasil, IF.data. Projeto educacional de <a href="https://www.alissonprata.io/">Alisson Prata</a>; código em <a href="https://github.com/alissondpoliveira/Evaluating-Quality-of-Financial-Reports">GitHub</a>. Não constitui recomendação de investimento.</footer>
 </main>
+<footer class="site-rodape"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a><p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a><a href="https://github.com/alissondpoliveira">GitHub</a><a href="https://alissonoliveiracfp.substack.com/">Assinar no Substack</a><a href="https://www.linkedin.com/newsletters/financial-syntax-7449592226130874368/">Assinar no LinkedIn</a></p><p class="aviso">Conteúdo de estudo e opinião pessoal, sem vínculo institucional. Nada aqui é recomendação de investimento.</p></div></footer>
 <div id="fundo" class="fundo"></div>
 <aside id="gaveta" class="gaveta" role="dialog" aria-labelledby="gTitulo" hidden>
 <div class="gav-topo"><div id="gCab" style="flex:1;min-width:0"></div><button id="gFechar" class="icone" aria-label="Fechar a ficha">✕</button></div>
@@ -585,14 +592,12 @@ document.getElementById('glossario').innerHTML = Object.values(GLOSS).map(g => '
   document.addEventListener('click', e => { const b = e.target.closest('.info'); if (b) { e.preventDefault(); e.stopPropagation(); if (fixo===b) fechar(); else { abrir(b); fixo = b; } return; } if (fixo && !e.target.closest('.info-pop')) fechar(); }, true);
   document.addEventListener('keydown', e => { if (e.key==='Escape' && pop.style.display==='block') { fechar(); e.stopPropagation(); } }, true);
 })();
-document.getElementById('tema').onclick = () => { const r = document.documentElement, escuro = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  r.dataset.theme = escuro ? 'light' : 'dark'; try { localStorage.setItem('tema', r.dataset.theme); } catch(e) {} };
 
 // versão em inglês (site/public/en): meses e datas no formato de lá; TD troca valores dos dados (window.TRD, ver i18n.py)
 const TD = v => (window.TRD && window.TRD[v]) || v;
 const MESES = EN ? ['','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'] : ['','jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
 const dataBR = s => { const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s || ''); return EN && m ? MESES[+m[2]]+' '+(+m[1])+', '+m[3] : s; };
-fetch('/bancos.json', {cache:'no-cache'}).then(r => r.json()).then(iniciar).catch(() => { document.getElementById('topoData').textContent = 'falha ao carregar os dados; recarregue a página'; });
+fetch('/qualidade/bancos.json', {cache:'no-cache'}).then(r => r.json()).then(iniciar).catch(() => { document.getElementById('topoData').textContent = 'falha ao carregar os dados; recarregue a página'; });
 
 function iniciar(D){
   const db = x => MESES[x % 100]+'/'+Math.floor(x/100), per = D.meses===6 ? '1º semestre' : 'trimestre';
@@ -682,7 +687,7 @@ function iniciar(D){
   addEventListener('popstate', () => { const c = new URLSearchParams(location.search).get('inst'); c ? abrirFicha(c, true) : fecharFicha(true); });
   const inicial = new URLSearchParams(location.search).get('inst'); if (inicial) abrirFicha(inicial, true);
 }
-fetch('/bancos_validacao.json', {cache:'no-cache'}).then(r => r.json()).then(V => {
+fetch('/qualidade/bancos_validacao.json', {cache:'no-cache'}).then(r => r.json()).then(V => {
   const db = x => MESES[x % 100]+'/'+Math.floor(x/100);
   const vezes = v => v==null ? '–' : fmt(v, 1)+'×';
   const tab = (cab, linhas) => '<div class="tabela" style="max-height:none;border:1px solid var(--line);border-radius:8px;margin:.5rem 0 1rem"><table><thead><tr>'+cab.map((c, i) => '<th'+(i?'':' class="t"')+'>'+c+'</th>').join('')+'</tr></thead><tbody>'+linhas.join('')+'</tbody></table></div>';
@@ -702,8 +707,9 @@ function d3m(v){ const s = v.filter(x => x!=null).sort((a,b) => a-b); return s.l
 """
 
 
-SITE = "https://beneish.alissonprata.io"
-_link_en = i18n.link_en_para(SITE, "https://www.alissonprata.io")
+SITE = "https://www.alissonprata.io"
+ANTIGO = "https://beneish.alissonprata.io"
+_link_en = i18n.link_en_para(SITE)
 
 
 def _pagina(modelo: str, js: str, caminho: str) -> str:
@@ -712,9 +718,14 @@ def _pagina(modelo: str, js: str, caminho: str) -> str:
     return modelo.replace("__CSS__", CSS + i18n.CSS_IDIOMA).replace("__JS__", js).replace("__ALT__", alt)
 
 
+def _ingles(pagina: str) -> str:
+    """Na versão em inglês, a newsletter do Substack é a de inglês, como no resto do alissonprata.io."""
+    return pagina.replace("https://alissonoliveiracfp.substack.com/", "https://financialsyntax.substack.com/")
+
+
 def main() -> None:
     PUBLICO.mkdir(parents=True, exist_ok=True)
-    empresas, bancos = _pagina(HTML, JS, "/"), _pagina(HTML_BANCOS, JS_BANCOS, "/bancos/")
+    empresas, bancos = _pagina(HTML, JS, "/qualidade/"), _pagina(HTML_BANCOS, JS_BANCOS, "/qualidade/bancos/")
     (PUBLICO / "index.html").write_text(i18n.finalizar(empresas, False), encoding="utf-8")
     (PUBLICO / "bancos").mkdir(exist_ok=True)
     (PUBLICO / "bancos" / "index.html").write_text(i18n.finalizar(bancos, False), encoding="utf-8")
@@ -724,16 +735,22 @@ def main() -> None:
                   {"key": "X-Content-Type-Options", "value": "nosniff"}, {"key": "X-Frame-Options", "value": "DENY"},
                   {"key": "Referrer-Policy", "value": "strict-origin-when-cross-origin"},
                   {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"}]
-    # página inicial em inglês para quem já escolheu inglês, ou cujo navegador não pede português (robôs sem idioma ficam)
+    # endereço antigo: tudo vai para www.alissonprata.io/qualidade, menos os .json (o alissonprata.io lê os números daqui)
+    # e o próprio /qualidade/, que é por onde o alissonprata.io busca as páginas
     redirecionar = [
-        {"source": "/", "has": [{"type": "cookie", "key": "lang", "value": "en"}], "destination": "/en/", "permanent": False},
-        {"source": "/", "missing": [{"type": "cookie", "key": "lang"}, {"type": "header", "key": "accept-language", "value": ".*pt.*"}],
-         "has": [{"type": "header", "key": "accept-language"}], "destination": "/en/", "permanent": False}]
-    (PUBLICO / "vercel.json").write_text(json.dumps({"headers": [{"source": "/(.*)", "headers": cabecalhos}], "redirects": redirecionar}, indent=2) + "\n", encoding="utf-8")
+        {"source": "/en", "destination": SITE + "/en/qualidade/", "permanent": True},
+        {"source": "/qualidade", "destination": SITE + "/qualidade/", "permanent": True},
+        {"source": "/en/qualidade", "destination": SITE + "/en/qualidade/", "permanent": True},
+        {"source": "/en/:p((?!qualidade(?:/|$))(?!.*\\.json$).*)", "destination": SITE + "/en/qualidade/:p", "permanent": True},
+        {"source": "/:p((?!qualidade(?:/|$))(?!en(?:/|$))(?!.*\\.json$).*)", "destination": SITE + "/qualidade/:p", "permanent": True}]
+    reescrever = [{"source": "/qualidade/:p(.*)", "destination": "/:p"}, {"source": "/en/qualidade/:p(.*)", "destination": "/en/:p"}]
+    (PUBLICO / "vercel.json").write_text(json.dumps({"headers": [{"source": "/(.*)", "headers": cabecalhos}], "redirects": redirecionar,
+                                                     "rewrites": reescrever}, indent=2) + "\n", encoding="utf-8")
     # vercel.json da raiz do repositório: sem framework e sem build, publica site/public.
     # Sem ele a Vercel detecta o requirements.txt do app Streamlit e tenta montar um projeto Python.
     raiz = {"framework": None, "installCommand": "echo sem dependencias", "buildCommand": "echo pagina estatica",
-            "outputDirectory": "site/public", "headers": [{"source": "/(.*)", "headers": cabecalhos}], "redirects": redirecionar}
+            "outputDirectory": "site/public", "headers": [{"source": "/(.*)", "headers": cabecalhos}], "redirects": redirecionar,
+            "rewrites": reescrever}
     (PUBLICO.parent.parent / "vercel.json").write_text(json.dumps(raiz, indent=2, ensure_ascii=False) + chr(10), encoding="utf-8")
     print("site/public gerado")
 
@@ -750,8 +767,8 @@ def _versao_em_ingles(empresas: str, bancos: str) -> None:
                | {c.get("tipo") for c in lidos.get("bancos_validacao.json", {}).get("regimes", [])})
     destino = PUBLICO / "en"
     (destino / "bancos").mkdir(parents=True, exist_ok=True)
-    (destino / "index.html").write_text(i18n.finalizar(empresas, True, mem, _link_en, na_tela), encoding="utf-8")
-    (destino / "bancos" / "index.html").write_text(i18n.finalizar(bancos, True, mem, _link_en, na_tela), encoding="utf-8")
+    (destino / "index.html").write_text(i18n.finalizar(_ingles(empresas), True, mem, _link_en, na_tela), encoding="utf-8")
+    (destino / "bancos" / "index.html").write_text(i18n.finalizar(_ingles(bancos), True, mem, _link_en, na_tela), encoding="utf-8")
     falta = mem.salvar_pendentes()
     if falta:
         print(f"versão em inglês: {falta} trecho(s) sem tradução em site/i18n/pendentes.json (rode site/traduzir.py)")
