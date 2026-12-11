@@ -1,40 +1,48 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-estilo="terminal">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Qualidade Contábil · M-Score, accrual ratio e Z-Score</title>
 <meta name="description" content="Projeto educacional: M-Score de Beneish (risco de manipulação de resultados), accrual ratio (quanto do lucro virou caixa) e Z-Score de Altman (risco de insolvência) das companhias abertas não financeiras, com os últimos 12 meses de demonstrações entregues à CVM.">
-<link rel="alternate" hreflang="pt-BR" href="https://beneish.alissonprata.io/"><link rel="alternate" hreflang="en" href="https://beneish.alissonprata.io/en/"><link rel="alternate" hreflang="x-default" href="https://beneish.alissonprata.io/"><meta name="caminho" content="/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.alissonprata.io/qualidade/"><link rel="alternate" hreflang="en" href="https://www.alissonprata.io/en/qualidade/"><link rel="alternate" hreflang="x-default" href="https://www.alissonprata.io/qualidade/"><meta name="caminho" content="/qualidade/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f7f6f3;--surface:#fcfcfb;--surface-2:#f0efec;--ink:#0b0b0b;--ink-2:#52514e;--ink-3:#6b6a65;--line:#e2e0da;--line-2:#d3d1ca;--accent:#1c5cab;
- --neg-2:#1c5cab;--neg-1:#86b6ef;--neu:#d9d7d1;--pos-1:#f0a3a2;--pos-2:#c7302f;--aviso:#b26a00}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--bg:#121211;--surface:#1a1a19;--surface-2:#232321;--ink:#fff;--ink-2:#c3c2b7;--ink-3:#9b9a94;--line:#2c2c2a;--line-2:#3a3a37;--accent:#6da7ec;
- --neg-2:#3987e5;--neg-1:#1c4f8f;--neu:#4a4a46;--pos-1:#8f3534;--pos-2:#e66767;--aviso:#e0a040}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#121211;--surface:#1a1a19;--surface-2:#232321;--ink:#fff;--ink-2:#c3c2b7;--ink-3:#9b9a94;--line:#2c2c2a;--line-2:#3a3a37;--accent:#6da7ec;
- --neg-2:#3987e5;--neg-1:#1c4f8f;--neu:#4a4a46;--pos-1:#8f3534;--pos-2:#e66767;--aviso:#e0a040}
+:root{color-scheme:light;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--bg:#f7f4ee;--surface:#fffdf9;--surface-2:#efe9de;--ink:#1d1b17;--ink-2:#57524a;--ink-3:#6f695e;--line:#e4ddcf;--line-2:#d3c9b6;--accent:#1f5592;--ouro:#8a6a2f;
+ --neg-2:#1c5cab;--neg-1:#86b6ef;--neu:#dcd5c8;--pos-1:#f0a3a2;--pos-2:#c7302f;--aviso:#b26a00}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--bg:#0d1b2a;--surface:#122436;--surface-2:#18304a;--ink:#e6edf3;--ink-2:#a9bccf;--ink-3:#8499ae;--line:#1f3247;--line-2:#2b4562;--accent:#6aaee8;--ouro:#d4af37;
+ --neg-2:#3987e5;--neg-1:#1c4f8f;--neu:#2e4560;--pos-1:#8f3534;--pos-2:#e66767;--aviso:#e0a040}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1b2a;--surface:#122436;--surface-2:#18304a;--ink:#e6edf3;--ink-2:#a9bccf;--ink-3:#8499ae;--line:#1f3247;--line-2:#2b4562;--accent:#6aaee8;--ouro:#d4af37;
+ --neg-2:#3987e5;--neg-1:#1c4f8f;--neu:#2e4560;--pos-1:#8f3534;--pos-2:#e66767;--aviso:#e0a040}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,.serif{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.01em}
 h1{font-size:2.5rem;line-height:1.1;margin:.25rem 0 .7rem}h2{font-size:1.5rem;margin:0 0 .4rem}h3{font-size:.9375rem;margin:1.2rem 0 .4rem}
 p{margin:.4rem 0 .9rem}a{color:var(--accent)}
-.kicker{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.kicker{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ouro)}
 .muted{color:var(--ink-2)}.fraco{color:var(--ink-3)}.pequeno{font-size:.8125rem}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.barra{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.barra-in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:18px}
-.marca{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);line-height:1.15}
-.marca b{font-family:Newsreader,Georgia,serif;font-size:1.25rem}.marca span{font-size:.75rem;color:var(--ink-3)}
-.nav{display:flex;gap:16px;margin-left:auto;align-items:center;font-size:.875rem}
-.nav a{color:var(--ink-2);text-decoration:none}.nav a:hover{color:var(--ink)}
+.site-topo{background:var(--bg);border-bottom:1px solid var(--line)}
+.site-in{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:22px}
+.site-marca{font-family:Newsreader,Georgia,serif;font-size:1.3rem;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-decoration:none;flex:none}
+.site-topo nav.site-menu{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:2px;padding:0;margin:0;border:0;font-size:.875rem;overflow-x:auto;scrollbar-width:none}
+.site-topo .site-menu a{margin:0;padding:6px 10px;color:var(--ink-2);font-weight:500;text-decoration:none;white-space:nowrap}
+.site-topo .site-menu a:hover{color:var(--ink)}.site-topo .site-menu a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ouro)}
+.site-acoes{margin-left:auto;display:flex;gap:8px;align-items:center;flex:none}.site-acoes .idioma{position:static}
+.site-tema{width:32px;height:32px;display:inline-grid;place-items:center;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);padding:0;font-size:.9rem;cursor:pointer}
+footer.site-rodape{margin-top:72px;padding:0;border-top:1px solid var(--line);font-size:.8125rem;color:var(--ink-3)}
+.site-rodape .site-in{display:grid;grid-template-columns:auto 1fr;gap:6px 32px;padding:24px 16px 40px;align-items:start}
+.site-rodape .site-marca{font-size:1.1rem}.site-rodape p{margin:0}.site-rodape .links{justify-self:end}.site-rodape .links a{margin:0 0 0 1.25rem}
+.site-rodape .aviso{grid-column:1/-1;max-width:720px}
+@media (max-width:700px){.site-in{flex-wrap:wrap;gap:4px 12px;padding:10px 12px}.site-topo nav.site-menu{order:3;flex:1 1 100%;margin:0 -10px}.site-rodape .site-in{grid-template-columns:1fr}.site-rodape .links{justify-self:start}.site-rodape .links a{margin:0 1.1rem 0 0}}
+.data-topo{margin:-6px 0 14px}
 .icone{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);padding:0;color:var(--ink-2);cursor:pointer;font:inherit}
 main{max-width:1180px;margin:0 auto;padding:26px 16px 64px}
 .educ{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line-2);border-left:3px solid var(--aviso);border-radius:8px;padding:10px 14px;font-size:.875rem;color:var(--ink-2);margin:4px 0 22px}
 .dek{color:var(--ink-2);font-size:1.05rem;max-width:760px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:20px 0}
 .tile{padding:14px 16px;box-shadow:inset -1px -1px 0 var(--line)}.tile span{display:block;font-size:.8125rem;color:var(--ink-2)}
-.tile b{display:block;font-size:1.55rem;font-weight:600;font-variant-numeric:tabular-nums}.tile small{color:var(--ink-3);font-size:.75rem}
+.tile b{display:block;font-size:1.55rem;font-family:var(--mono);font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.tile small{color:var(--ink-3);font-size:.75rem}
 .painel{background:var(--surface);border:1px solid var(--line);border-radius:10px}
 section{margin-top:34px}
 #hist{width:100%;display:block}
@@ -83,19 +91,16 @@ body.aberta .fundo{opacity:1;pointer-events:auto}
 .abas{display:inline-flex;gap:2px;padding:3px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;margin:0 0 14px;font-size:.875rem}
 .abas a{padding:.3rem .8rem;border-radius:7px;color:var(--ink-2);text-decoration:none}.abas a:hover{color:var(--ink)}
 .abas a[aria-current]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-@media (max-width:760px){h1{font-size:2rem}.barra-in{flex-wrap:wrap}.nav{margin-left:0;width:100%}.gaveta{width:100vw}.nome{max-width:170px}}
+@media (max-width:760px){h1{font-size:2rem}.gaveta{width:100vw}.nome{max-width:170px}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 .idioma{position:fixed;top:12px;right:14px;z-index:60;font:600 .75rem/1 Inter,system-ui,sans-serif;letter-spacing:.04em;padding:6px 9px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink-2);text-decoration:none}.idioma:hover{color:var(--accent);border-color:var(--accent)}.barra-acoes .idioma,.nav .idioma{position:static;margin-left:.9rem}</style>
-<script>try{var t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('tema')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 </head>
 <body>
-<header class="barra"><div class="barra-in">
-<a class="marca" href="/"><b>Qualidade dos Lucros</b><span id="topoData">carregando…</span></a>
-<nav class="nav" aria-label="Seções"><a href="#empresas">Empresas</a><a href="/bancos/">Bancos</a><a href="#metodo">Método</a><a href="https://www.alissonprata.io/">Alisson Prata</a><a class="idioma" data-i18n-skip data-idioma href="/en/" hreflang="en" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax';this.href=this.getAttribute('href')+location.hash" title="View in English">EN</a>
-<button id="tema" class="icone" aria-label="Alternar tema claro ou escuro">◐</button></nav>
-</div></header>
+<header class="site-topo"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a><nav class="site-menu" aria-label="Seções"><a href="/artigos">Artigos</a><a href="/grafo-credito">Grafo de Crédito</a><a href="/qualidade/" aria-current="page">Qualidade dos Lucros</a><a href="/calculadora">Calculadora</a><a href="/regimes">Regimes</a><a href="https://mercado.alissonprata.io/">Mercado</a></nav><div class="site-acoes"><button id="tema" class="site-tema" type="button" aria-label="Alternar tema claro ou escuro" title="Tema claro ou escuro">◐</button><script>document.getElementById('tema').addEventListener('click',()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('tema',r.dataset.theme)}catch(e){}})</script><a class="idioma" data-i18n-skip data-idioma href="/en/qualidade/" hreflang="en" lang="en" onclick="document.cookie='lang=en;path=/;max-age=31536000;SameSite=Lax';this.href=this.getAttribute('href')+location.hash" title="View in English">EN</a></div></div></header>
 <main>
-<nav class="abas" aria-label="Universo"><a href="/" aria-current="page">Empresas · Qualidade Contábil</a><a href="/bancos/">Bancos · CAMELS</a></nav>
+<nav class="abas" aria-label="Universo"><a href="/qualidade/" aria-current="page">Empresas · Qualidade Contábil</a><a href="/qualidade/bancos/">Bancos · CAMELS</a></nav>
+<p class="pequeno fraco data-topo"><span id="topoData">carregando…</span> · <a href="#metodo">Método e limites</a></p>
 <div class="kicker">Qualidade contábil · companhias abertas não financeiras</div>
 <h1>M-Score, accrual ratio e Z-Score</h1>
 <p class="dek">Três leituras das mesmas demonstrações financeiras. O <b>M-Score de Beneish</b> (1999) estima a probabilidade de manipulação de resultados a partir de oito índices contábeis. O <b>accrual ratio</b> mede quanto do lucro virou caixa nas operações: quanto mais alto, mais o lucro depende de lançamentos ainda não recebidos, como vendas a prazo e estoques. O <b>Z-Score de Altman</b>, na versão para mercados emergentes, mede o risco de insolvência a partir de capital de giro, lucros retidos, rentabilidade operacional e alavancagem. Tudo com os últimos 12 meses de demonstrações que as companhias entregam à CVM (ITR trimestral somada à DFP anual). <span id="dekAnos"></span></p>
@@ -154,6 +159,7 @@ body.aberta .fundo{opacity:1;pointer-events:auto}
 
 <footer><p id="rodape"></p>Fonte: CVM, Portal de Dados Abertos (cadastro de companhias abertas, ITR e DFP). Projeto educacional de <a href="https://www.alissonprata.io/">Alisson Prata</a>; código em <a href="https://github.com/alissondpoliveira/Evaluating-Quality-of-Financial-Reports">GitHub</a>. Não constitui recomendação de investimento.</footer>
 </main>
+<footer class="site-rodape"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a><p class="links"><a href="https://www.linkedin.com/in/alissonpoliveira">LinkedIn</a><a href="https://github.com/alissondpoliveira">GitHub</a><a href="https://alissonoliveiracfp.substack.com/">Assinar no Substack</a><a href="https://www.linkedin.com/newsletters/financial-syntax-7449592226130874368/">Assinar no LinkedIn</a></p><p class="aviso">Conteúdo de estudo e opinião pessoal, sem vínculo institucional. Nada aqui é recomendação de investimento.</p></div></footer>
 <div id="fundo" class="fundo"></div>
 <aside id="gaveta" class="gaveta" role="dialog" aria-labelledby="gTitulo" hidden>
 <div class="gav-topo"><div id="gCab" style="flex:1;min-width:0"></div><button id="gFechar" class="icone" aria-label="Fechar a ficha">✕</button></div>
@@ -237,10 +243,8 @@ function montarGlossario(){ document.getElementById('glossario').innerHTML = Obj
   if (location.hash==='#metodo') carregarKatex();
   document.querySelector('a[href="#metodo"]').addEventListener('click', () => carregarKatex());
 })();
-document.getElementById('tema').onclick = () => { const r = document.documentElement, escuro = r.dataset.theme ? r.dataset.theme==='dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  r.dataset.theme = escuro ? 'light' : 'dark'; try { localStorage.setItem('tema', r.dataset.theme); } catch(e) {} };
 
-Promise.all([fetch('/dados.json', {cache:'no-cache'}).then(r => r.json()), fetch('/eventos.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, ev]) => iniciar(d, ev)).catch(() => { document.getElementById('topoData').textContent = 'falha ao carregar os dados; recarregue a página'; });
+Promise.all([fetch('/qualidade/dados.json', {cache:'no-cache'}).then(r => r.json()), fetch('/qualidade/eventos.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, ev]) => iniciar(d, ev)).catch(() => { document.getElementById('topoData').textContent = 'falha ao carregar os dados; recarregue a página'; });
 
 function iniciar(D, EV){
   const EVE = (EV && EV.empresas) || {}, NOME_EV = {reapresentacao:'Reapresentação de demonstrações', auditoria:'Auditoria', saida_executivo:'Saída de executivo', investigacao:'Investigação ou sanção', reestruturacao_divida:'Reestruturação de dívida', politica_contabil:'Política contábil ou baixa'};
