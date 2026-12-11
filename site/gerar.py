@@ -27,11 +27,11 @@ CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.clou
 
 CSS = """
 :root{color-scheme:light;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--bg:#f7f4ee;--surface:#fffdf9;--surface-2:#efe9de;--ink:#1d1b17;--ink-2:#57524a;--ink-3:#6f695e;--line:#e4ddcf;--line-2:#d3c9b6;--accent:#1f5592;--ouro:#8a6a2f;
- --neg-2:#1c5cab;--neg-1:#86b6ef;--neu:#dcd5c8;--pos-1:#f0a3a2;--pos-2:#c7302f;--aviso:#b26a00}
+ --neg-2:#1c5cab;--neg-1:#86b6ef;--neu:#dcd5c8;--pos-1:#f0a3a2;--pos-2:#c7302f;--aviso:#b26a00;--sombra:0 1px 2px rgba(16,16,15,.04),0 4px 16px rgba(16,16,15,.05)}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--bg:#0d1b2a;--surface:#122436;--surface-2:#18304a;--ink:#e6edf3;--ink-2:#a9bccf;--ink-3:#8499ae;--line:#1f3247;--line-2:#2b4562;--accent:#6aaee8;--ouro:#d4af37;
- --neg-2:#3987e5;--neg-1:#1c4f8f;--neu:#2e4560;--pos-1:#8f3534;--pos-2:#e66767;--aviso:#e0a040}}
+ --neg-2:#3987e5;--neg-1:#1c4f8f;--neu:#2e4560;--pos-1:#8f3534;--pos-2:#e66767;--aviso:#e0a040;--sombra:0 1px 2px rgba(0,0,0,.3)}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0d1b2a;--surface:#122436;--surface-2:#18304a;--ink:#e6edf3;--ink-2:#a9bccf;--ink-3:#8499ae;--line:#1f3247;--line-2:#2b4562;--accent:#6aaee8;--ouro:#d4af37;
- --neg-2:#3987e5;--neg-1:#1c4f8f;--neu:#2e4560;--pos-1:#8f3534;--pos-2:#e66767;--aviso:#e0a040}
+ --neg-2:#3987e5;--neg-1:#1c4f8f;--neu:#2e4560;--pos-1:#8f3534;--pos-2:#e66767;--aviso:#e0a040;--sombra:0 1px 2px rgba(0,0,0,.3)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,.serif{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.01em}
@@ -53,23 +53,25 @@ footer.site-rodape{margin-top:72px;padding:0;border-top:1px solid var(--line);fo
 .site-rodape .site-marca{font-size:1.1rem}.site-rodape p{margin:0}.site-rodape .links{justify-self:end}.site-rodape .links a{margin:0 0 0 1.25rem}
 .site-rodape .aviso{grid-column:1/-1;max-width:720px}
 @media (max-width:700px){.site-in{flex-wrap:wrap;gap:4px 12px;padding:10px 12px}.site-topo nav.site-menu{order:3;flex:1 1 100%;margin:0 -10px}.site-rodape .site-in{grid-template-columns:1fr}.site-rodape .links{justify-self:start}.site-rodape .links a{margin:0 1.1rem 0 0}}
-.data-topo{margin:-6px 0 14px}
+.linha-abas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:22px 0 0}
+.linha-abas .data-topo{margin:0}
 .icone{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:8px;border:1px solid var(--line-2);background:var(--surface);padding:0;color:var(--ink-2);cursor:pointer;font:inherit}
-main{max-width:1180px;margin:0 auto;padding:26px 16px 64px}
-.educ{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--line-2);border-left:3px solid var(--aviso);border-radius:8px;padding:10px 14px;font-size:.875rem;color:var(--ink-2);margin:4px 0 22px}
+main{max-width:1180px;margin:0 auto;padding:40px 16px 80px}
+.educ{background:var(--surface-2);border-left:3px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:.88rem;color:var(--ink-2);margin:14px 0 0;max-width:980px}.educ b{color:var(--ink)}
 .dek{color:var(--ink-2);font-size:1.05rem;max-width:760px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:20px 0}
-.tile{padding:14px 16px;box-shadow:inset -1px -1px 0 var(--line)}.tile span{display:block;font-size:.8125rem;color:var(--ink-2)}
-.tile b{display:block;font-size:1.55rem;font-family:var(--mono);font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.tile small{color:var(--ink-3);font-size:.75rem}
-.painel{background:var(--surface);border:1px solid var(--line);border-radius:10px}
-section{margin-top:34px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:28px 0 0}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--sombra)}.tile span{display:block;font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+.tile b{display:block;font-size:1.55rem;font-family:var(--mono);font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-top:4px}.tile small{display:block;color:var(--ink-3);font-size:.75rem;line-height:1.45;margin-top:4px}
+.painel{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--sombra);overflow:hidden}
+section{margin-top:48px}
 #hist{width:100%;display:block}
 .filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
 .filtros input[type=search]{flex:1;min-width:200px;max-width:340px}.espaco{flex:1}
-select,input,button{font:inherit;font-size:.875rem;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:6px;padding:.35rem .55rem}
+select,input,button{font:inherit;font-size:.875rem;color:var(--ink);background:var(--bg);border:1px solid var(--line-2);border-radius:10px;padding:.4rem .65rem;min-height:36px}
 button{cursor:pointer;background:var(--surface-2)}
 .chk{display:inline-flex;gap:6px;align-items:center;font-size:.8125rem;color:var(--ink-2);cursor:pointer}
 .tabela{overflow:auto;max-height:calc(100vh - 200px)}
+td{font-family:var(--mono);font-size:.78rem}td.t{font-family:inherit;font-size:.8125rem}
 table{border-collapse:collapse;width:100%;font-size:.8125rem;font-variant-numeric:tabular-nums}
 th,td{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 td.t,th.t{text-align:left}
@@ -106,10 +108,10 @@ body.aberta .fundo{opacity:1;pointer-events:auto}
 .formula{display:block;font-family:ui-monospace,Consolas,monospace;font-size:.75rem;background:var(--surface-2);border-radius:6px;padding:6px 8px;margin:.4rem 0}
 .glossario{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:4px 28px;margin:0}
 .glossario div{padding:.6rem 0;border-bottom:1px solid var(--line)}.glossario dt{font-weight:600;font-size:.875rem}.glossario dd{margin:.15rem 0 0;font-size:.8125rem;color:var(--ink-2)}
-.abas{display:inline-flex;gap:2px;padding:3px;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;margin:0 0 14px;font-size:.875rem}
-.abas a{padding:.3rem .8rem;border-radius:7px;color:var(--ink-2);text-decoration:none}.abas a:hover{color:var(--ink)}
-.abas a[aria-current]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-@media (max-width:760px){h1{font-size:2rem}.gaveta{width:100vw}.nome{max-width:170px}}
+.abas{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;border:0;font-size:.82rem}
+.abas a{padding:5px 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--bg);color:var(--ink-2);font-weight:500;text-decoration:none;margin:0}.abas a:hover{border-color:var(--accent);color:var(--accent)}
+.abas a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+@media (max-width:760px){h1{font-size:2rem}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{padding:12px 14px}.gaveta{width:100vw}.nome{max-width:170px}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 """
 
@@ -128,13 +130,12 @@ __ALT__
 <body>
 <header class="site-topo"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a><nav class="site-menu" aria-label="Seções"><a href="/artigos">Artigos</a><a href="/grafo-credito">Grafo de Crédito</a><a href="/qualidade/" aria-current="page">Qualidade dos Lucros</a><a href="/calculadora">Calculadora</a><a href="/regimes">Regimes</a><a href="https://mercado.alissonprata.io/">Mercado</a></nav><div class="site-acoes"><button id="tema" class="site-tema" type="button" aria-label="Alternar tema claro ou escuro" title="Tema claro ou escuro">◐</button><script>document.getElementById('tema').addEventListener('click',()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('tema',r.dataset.theme)}catch(e){}})</script><!--idioma--></div></div></header>
 <main>
-<nav class="abas" aria-label="Universo"><a href="/qualidade/" aria-current="page">Empresas · Qualidade Contábil</a><a href="/qualidade/bancos/">Bancos · CAMELS</a></nav>
-<p class="pequeno fraco data-topo"><span id="topoData">carregando…</span> · <a href="#metodo">Método e limites</a></p>
 <div class="kicker">Qualidade contábil · companhias abertas não financeiras</div>
 <h1>M-Score, accrual ratio e Z-Score</h1>
 <p class="dek">Três leituras das mesmas demonstrações financeiras. O <b>M-Score de Beneish</b> (1999) estima a probabilidade de manipulação de resultados a partir de oito índices contábeis. O <b>accrual ratio</b> mede quanto do lucro virou caixa nas operações: quanto mais alto, mais o lucro depende de lançamentos ainda não recebidos, como vendas a prazo e estoques. O <b>Z-Score de Altman</b>, na versão para mercados emergentes, mede o risco de insolvência a partir de capital de giro, lucros retidos, rentabilidade operacional e alavancagem. Tudo com os últimos 12 meses de demonstrações que as companhias entregam à CVM (ITR trimestral somada à DFP anual). <span id="dekAnos"></span></p>
-<div class="educ" role="note"><span aria-hidden="true">⚠</span><span>Projeto educacional e pessoal, sem fim comercial. O modelo é uma triagem estatística, não uma acusação: M-Score acima do limiar não significa fraude, e o cálculo pode conter erros de dado ou de mapeamento de contas. Nada aqui é recomendação de investimento.</span></div>
+<div class="educ" role="note"><b>Projeto educacional e pessoal, sem fim comercial.</b> O modelo é uma triagem estatística, não uma acusação: M-Score acima do limiar não significa fraude, e o cálculo pode conter erros de dado ou de mapeamento de contas. Nada aqui é recomendação de investimento.</div>
 
+<div class="linha-abas"><nav class="abas" aria-label="Universo"><a href="/qualidade/" aria-current="page">Empresas · Qualidade Contábil</a><a href="/qualidade/bancos/">Bancos · CAMELS</a></nav><p class="pequeno fraco data-topo"><span id="topoData">carregando…</span> · <a href="#metodo">Método e limites</a></p></div>
 <div class="tiles" id="tiles"></div>
 
 <section id="distribuicao">
@@ -476,13 +477,12 @@ __ALT__
 <body>
 <header class="site-topo"><div class="site-in"><a class="site-marca" href="/">Alisson Prata</a><nav class="site-menu" aria-label="Seções"><a href="/artigos">Artigos</a><a href="/grafo-credito">Grafo de Crédito</a><a href="/qualidade/" aria-current="page">Qualidade dos Lucros</a><a href="/calculadora">Calculadora</a><a href="/regimes">Regimes</a><a href="https://mercado.alissonprata.io/">Mercado</a></nav><div class="site-acoes"><button id="tema" class="site-tema" type="button" aria-label="Alternar tema claro ou escuro" title="Tema claro ou escuro">◐</button><script>document.getElementById('tema').addEventListener('click',()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('tema',r.dataset.theme)}catch(e){}})</script><!--idioma--></div></div></header>
 <main>
-<nav class="abas" aria-label="Universo"><a href="/qualidade/">Empresas · Qualidade Contábil</a><a href="/qualidade/bancos/" aria-current="page">Bancos · CAMELS</a></nav>
-<p class="pequeno fraco data-topo"><span id="topoData">carregando…</span> · <a href="#metodo">Método e limites</a></p>
 <div class="kicker">Qualidade dos lucros · instituições financeiras</div>
 <h1>Bancos e instituições financeiras: sinais CAMELS</h1>
 <p class="dek">O M-Score de Beneish não serve para bancos: não há estoque nem margem bruta, e o lançamento que mais mexe no lucro de um banco é a provisão para perdas de crédito. Esta aba faz a triagem equivalente para todas as instituições do IF.data do Banco Central, com oito sinais que comparam o período com o mesmo período do ano anterior. <span id="dekAnos"></span></p>
-<div class="educ" role="note"><span aria-hidden="true">⚠</span><span>Projeto educacional e pessoal, sem fim comercial. É uma triagem: um sinal aceso aponta onde olhar, não indica fraude nem risco de quebra. Os dados são os que as instituições informam ao Banco Central e podem conter erros. Nada aqui é recomendação de investimento.</span></div>
+<div class="educ" role="note"><b>Projeto educacional e pessoal, sem fim comercial.</b> É uma triagem: um sinal aceso aponta onde olhar, não indica fraude nem risco de quebra. Os dados são os que as instituições informam ao Banco Central e podem conter erros. Nada aqui é recomendação de investimento.</div>
 
+<div class="linha-abas"><nav class="abas" aria-label="Universo"><a href="/qualidade/">Empresas · Qualidade Contábil</a><a href="/qualidade/bancos/" aria-current="page">Bancos · CAMELS</a></nav><p class="pequeno fraco data-topo"><span id="topoData">carregando…</span> · <a href="#metodo">Método e limites</a></p></div>
 <div class="tiles" id="tiles"></div>
 
 <section id="instituicoes">
