@@ -741,7 +741,7 @@ def main() -> None:
         {"source": "/en", "destination": SITE + "/en/qualidade/", "permanent": True},
         {"source": "/en/:p((?!qualidade(?:/|$))(?!.*\\.json$).*)", "destination": SITE + "/en/qualidade/:p", "permanent": True},
         {"source": "/:p((?!qualidade(?:/|$))(?!en(?:/|$))(?!.*\\.json$).*)", "destination": SITE + "/qualidade/:p", "permanent": True}]
-    reescrever = [{"source": "/qualidade/:p*", "destination": "/:p*"}, {"source": "/en/qualidade/:p*", "destination": "/en/:p*"}]
+    reescrever = [{"source": "/qualidade/:p(.*)", "destination": "/:p"}, {"source": "/en/qualidade/:p(.*)", "destination": "/en/:p"}]
     (PUBLICO / "vercel.json").write_text(json.dumps({"headers": [{"source": "/(.*)", "headers": cabecalhos}], "redirects": redirecionar,
                                                      "rewrites": reescrever}, indent=2) + "\n", encoding="utf-8")
     # vercel.json da raiz do repositório: sem framework e sem build, publica site/public.

@@ -53,12 +53,12 @@
   ],
   "rewrites": [
     {
-      "source": "/qualidade/:p*",
-      "destination": "/:p*"
+      "source": "/qualidade/:p(.*)",
+      "destination": "/:p"
     },
     {
-      "source": "/en/qualidade/:p*",
-      "destination": "/en/:p*"
+      "source": "/en/qualidade/:p(.*)",
+      "destination": "/en/:p"
     }
   ]
 }
