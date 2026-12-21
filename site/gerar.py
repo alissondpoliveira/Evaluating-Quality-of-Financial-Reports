@@ -714,7 +714,8 @@ _link_en = i18n.link_en_para(SITE)
 
 def _pagina(modelo: str, js: str, caminho: str) -> str:
     alt = (f'<link rel="alternate" hreflang="pt-BR" href="{SITE}{caminho}"><link rel="alternate" hreflang="en" href="{SITE}/en{caminho}">'
-           f'<link rel="alternate" hreflang="x-default" href="{SITE}{caminho}"><meta name="caminho" content="{caminho}">')
+           f'<link rel="alternate" hreflang="x-default" href="{SITE}{caminho}"><meta name="caminho" content="{caminho}">'
+           f'<link rel="canonical" href="{SITE}{caminho}">')
     return modelo.replace("__CSS__", CSS + i18n.CSS_IDIOMA).replace("__JS__", js).replace("__ALT__", alt)
 
 
