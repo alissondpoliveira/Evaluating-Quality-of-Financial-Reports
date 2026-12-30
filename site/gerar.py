@@ -26,12 +26,12 @@ CSP = ("default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.clou
        "frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests")
 
 CSS = """
-:root{color-scheme:light;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--bg:#f7f4ee;--surface:#fffdf9;--surface-2:#efe9de;--ink:#1d1b17;--ink-2:#57524a;--ink-3:#6f695e;--line:#e4ddcf;--line-2:#d3c9b6;--accent:#1f5592;--ouro:#8a6a2f;
+:root{color-scheme:light;--mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--bg:#f7f6f3;--surface:#ffffff;--surface-2:#efede8;--ink:#1d1b17;--ink-2:#57524a;--ink-3:#6f695e;--line:#e3e0d9;--line-2:#d1cdc3;--accent:#7d5f17;--ouro:#8a6a2f;
  --neg-2:#1c5cab;--neg-1:#86b6ef;--neu:#dcd5c8;--pos-1:#f0a3a2;--pos-2:#c7302f;--aviso:#b26a00;--sombra:0 1px 2px rgba(16,16,15,.04),0 4px 16px rgba(16,16,15,.05)}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--bg:#0d1b2a;--surface:#122436;--surface-2:#18304a;--ink:#e6edf3;--ink-2:#a9bccf;--ink-3:#8499ae;--line:#1f3247;--line-2:#2b4562;--accent:#6aaee8;--ouro:#d4af37;
- --neg-2:#3987e5;--neg-1:#1c4f8f;--neu:#2e4560;--pos-1:#8f3534;--pos-2:#e66767;--aviso:#e0a040;--sombra:0 1px 2px rgba(0,0,0,.3)}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1b2a;--surface:#122436;--surface-2:#18304a;--ink:#e6edf3;--ink-2:#a9bccf;--ink-3:#8499ae;--line:#1f3247;--line-2:#2b4562;--accent:#6aaee8;--ouro:#d4af37;
- --neg-2:#3987e5;--neg-1:#1c4f8f;--neu:#2e4560;--pos-1:#8f3534;--pos-2:#e66767;--aviso:#e0a040;--sombra:0 1px 2px rgba(0,0,0,.3)}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--bg:#0f0f10;--surface:#18181a;--surface-2:#222225;--ink:#f4f2ee;--ink-2:#b0ada6;--ink-3:#8f8c85;--line:#29292d;--line-2:#3a3a3f;--accent:#d9b25a;--ouro:#d9b25a;
+ --neg-2:#3987e5;--neg-1:#1c4f8f;--neu:#3a3a3f;--pos-1:#8f3534;--pos-2:#e66767;--aviso:#e0a040;--sombra:0 1px 2px rgba(0,0,0,.3)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f0f10;--surface:#18181a;--surface-2:#222225;--ink:#f4f2ee;--ink-2:#b0ada6;--ink-3:#8f8c85;--line:#29292d;--line-2:#3a3a3f;--accent:#d9b25a;--ouro:#d9b25a;
+ --neg-2:#3987e5;--neg-1:#1c4f8f;--neu:#3a3a3f;--pos-1:#8f3534;--pos-2:#e66767;--aviso:#e0a040;--sombra:0 1px 2px rgba(0,0,0,.3)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 h1,h2,.serif{font-family:Newsreader,Georgia,serif;font-weight:600;letter-spacing:-.01em}
